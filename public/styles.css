@@ -88,3 +88,47 @@ input:focus, select:focus, textarea:focus { outline:3px solid rgba(20,108,67,.16
 @keyframes shine { 0%, 55% { transform:translateX(-45%); } 78%, 100% { transform:translateX(45%); } }
 @keyframes floaty { 0%, 100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.001ms !important; } }
+
+html, body { width:100%; min-height:100%; }
+body { min-height:100dvh; }
+.phone { width:100%; max-width:1120px; margin-inline:auto; padding:clamp(14px, 4vw, 32px); padding-left:max(clamp(14px, 4vw, 32px), env(safe-area-inset-left)); padding-right:max(clamp(14px, 4vw, 32px), env(safe-area-inset-right)); }
+section, .card, .hero-card, .serve-grid, .stack, .row, .participant { min-width:0; }
+.card, .hero-card { width:100%; }
+.brand { font-size:clamp(36px, 8vw, 56px); }
+.hero p { font-size:clamp(16px, 2.6vw, 19px); }
+.hero-card { padding:clamp(20px, 5vw, 40px); }
+.hero-card h1 { font-size:clamp(32px, 7vw, 58px); max-width:12ch; }
+.hero-card p { max-width:62ch; font-size:clamp(15px, 2.4vw, 18px); }
+.cta-row .button { flex:1 1 170px; }
+.serve-grid { grid-template-columns:1fr; }
+.grid.two { grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.groupbar { flex-wrap:wrap; }
+.group-actions { margin-left:auto; }
+.row { flex-wrap:wrap; }
+.row > * { min-width:0; }
+.amount { overflow-wrap:anywhere; }
+.participant { grid-template-columns:auto minmax(0, 1fr) minmax(72px, 96px); }
+#inviteCode, .row strong, .row small, label, .label { overflow-wrap:anywhere; }
+body::before { width:min(70vw, 420px); height:min(70vw, 420px); }
+body::after { width:min(62vw, 360px); height:min(62vw, 360px); }
+@media (min-width:720px) {
+  .serve-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  #startView > .card, .example-card { max-width:820px; margin-inline:auto; }
+}
+@media (min-width:900px) {
+  #expenseForm { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  #expenseForm > div, #expenseForm > button { grid-column:1 / -1; }
+}
+@media (max-width:640px) {
+  .phone { max-width:none; padding:14px; padding-left:max(14px, env(safe-area-inset-left)); padding-right:max(14px, env(safe-area-inset-right)); }
+  .card { border-radius:20px; padding:16px; }
+  .hero-card { border-radius:24px; }
+  .group-actions { width:100%; justify-content:flex-start; margin-left:0; }
+  .group-actions button { flex:1 1 130px; }
+}
+@media (max-width:380px) {
+  .participant { grid-template-columns:auto minmax(0, 1fr); }
+  .participant input[type="number"] { grid-column:2; width:100%; }
+  .amount { white-space:normal; }
+  .cta-row .button { flex-basis:100%; }
+}
