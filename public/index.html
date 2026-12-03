@@ -13,7 +13,48 @@
       <p>Shared costs, settled without anyone having to chase.</p>
     </header>
 
-    <section id="startView" class="card">
+    <section id="startView">
+      <div class="hero-card">
+        <div class="eyebrow">For friends who split real life</div>
+        <h1>The payer gets paid back. Nobody has to chase.</h1>
+        <p>Evenly is for dinner crews, flatmates, trips and office lunches where one person pays first and the group settles later. Log the cost once, split it fairly, and let each person privately see only what involves them.</p>
+        <div class="cta-row">
+          <a class="button primary" href="#createForm">Create a group</a>
+          <a class="button" href="#joinForm">Join with code</a>
+        </div>
+        <div class="chips" aria-label="Who Evenly serves">
+          <span>Dinner crews</span><span>Flatmates</span><span>Trips</span><span>Office lunches</span>
+        </div>
+      </div>
+
+      <div class="serve-grid">
+        <article class="card serve-card">
+          <span class="serve-icon">1</span>
+          <h2>Log once</h2>
+          <p>The person who paid adds the bill in seconds, even before everyone has joined.</p>
+        </article>
+        <article class="card serve-card">
+          <span class="serve-icon">2</span>
+          <h2>Split fairly</h2>
+          <p>Equal, custom amounts, percentages or shares, because groups do not always split evenly.</p>
+        </article>
+        <article class="card serve-card">
+          <span class="serve-icon">3</span>
+          <h2>Settle privately</h2>
+          <p>Each person sees only their own balances. The payer confirms when money actually arrives.</p>
+        </article>
+      </div>
+
+      <div class="card example-card">
+        <div class="eyebrow">How it feels</div>
+        <h2>Asha paid ₹2,400 for dinner</h2>
+        <p>Evenly shows Rohan only his ₹800 share, gives him a UPI pay link, and marks it settled only after Asha confirms. No group ranking. No awkward reminder in front of everyone.</p>
+        <div class="promise-row">
+          <span>Private balances</span><span>Payer-confirmed</span><span>No shaming</span>
+        </div>
+      </div>
+
+      <div class="card">
       <h1>Start with your group</h1>
       <p class="muted">Create a group for tonight, or join with an invite code. You can log an expense before everyone joins.</p>
       <form id="createForm" class="stack">
@@ -29,6 +70,7 @@
         <label>Your UPI ID <span class="muted">(optional)</span><input name="upiId" placeholder="name@upi" /></label>
         <button type="submit">Join group</button>
       </form>
+      </div>
     </section>
 
     <section id="appView" class="hidden">
@@ -38,7 +80,10 @@
           <h1 id="groupName"></h1>
           <p class="muted">Invite code <strong id="inviteCode"></strong></p>
         </div>
-        <button id="leaveBtn" class="ghost">Leave</button>
+        <div class="group-actions">
+          <button id="copyInviteBtn" type="button">Copy invite</button>
+          <button id="leaveBtn" class="ghost">Leave</button>
+        </div>
       </div>
 
       <div class="grid two">

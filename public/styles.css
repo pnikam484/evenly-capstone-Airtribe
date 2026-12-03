@@ -37,3 +37,23 @@ button.ghost { padding:9px 12px; }
 .toast { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); background:#17201a; color:white; padding:12px 16px; border-radius:999px; box-shadow:0 12px 30px rgba(0,0,0,.2); max-width:92vw; text-align:center; }
 a.paylink { color:var(--brand2); font-weight:800; }
 @media (max-width:420px) { .brand{font-size:36px} .participant{grid-template-columns:auto 1fr 78px} }
+
+.hero-card { background:linear-gradient(145deg, #0f5132, #146c43); color:white; border-radius:28px; padding:24px; margin:14px 0; box-shadow:0 18px 42px rgba(15,81,50,.22); }
+.hero-card .eyebrow { color:#b9e4c9; }
+.hero-card h1 { font-size:34px; margin-top:8px; }
+.hero-card p { color:#e6f4eb; font-size:16px; }
+.cta-row { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 14px; }
+.button { display:inline-flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.55); background:rgba(255,255,255,.12); color:white; border-radius:999px; padding:12px 16px; font-weight:800; text-decoration:none; }
+.button.primary { background:white; border-color:white; color:var(--brand2); }
+.chips, .promise-row { display:flex; flex-wrap:wrap; gap:8px; }
+.chips span, .promise-row span { border-radius:999px; padding:7px 10px; font-size:13px; font-weight:800; }
+.chips span { background:rgba(255,255,255,.14); color:#eef8f1; }
+.serve-grid { display:grid; gap:12px; }
+.serve-card { margin:0; }
+.serve-icon { display:inline-flex; width:34px; height:34px; align-items:center; justify-content:center; border-radius:50%; background:var(--soft); color:var(--brand2); font-weight:900; margin-bottom:10px; }
+.serve-card p, .example-card p { color:var(--muted); margin:0; }
+.example-card { background:#fffdf4; }
+.promise-row { margin-top:14px; }
+.promise-row span { background:var(--soft); color:var(--brand2); }
+.group-actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+@media (min-width:520px) { .serve-grid { grid-template-columns:repeat(3, 1fr); } .hero-card h1 { font-size:40px; } }

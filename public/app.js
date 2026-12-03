@@ -124,6 +124,16 @@ $('#joinForm').addEventListener('submit', async event => {
   await loadState();
 });
 $('#leaveBtn').addEventListener('click', clearSession);
+$('#copyInviteBtn')?.addEventListener('click', async () => {
+  if (!state) return;
+  const text = `Join my Evenly group "${state.group.name}" with invite code ${state.group.inviteCode}: ${location.origin}`;
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('Invite copied. Send it to your group.');
+  } catch {
+    toast(`Invite code: ${state.group.inviteCode}`);
+  }
+});
 $('#splitType').addEventListener('change', renderParticipants);
 $('#aiBtn').addEventListener('click', async () => {
   const text = $('#aiText').value.trim();
