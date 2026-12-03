@@ -57,3 +57,34 @@ a.paylink { color:var(--brand2); font-weight:800; }
 .promise-row span { background:var(--soft); color:var(--brand2); }
 .group-actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
 @media (min-width:520px) { .serve-grid { grid-template-columns:repeat(3, 1fr); } .hero-card h1 { font-size:40px; } }
+
+body { position:relative; overflow-x:hidden; background:linear-gradient(180deg, #eef8f1 0%, #f7f8f3 42%, #fffdf4 100%); }
+body::before, body::after { content:""; position:fixed; border-radius:50%; pointer-events:none; z-index:-1; filter:blur(2px); }
+body::before { width:420px; height:420px; right:-150px; top:-130px; background:radial-gradient(circle, rgba(20,108,67,.24), rgba(20,108,67,0) 68%); animation:drift 14s ease-in-out infinite alternate; }
+body::after { width:360px; height:360px; left:-150px; bottom:-120px; background:radial-gradient(circle, rgba(255,193,7,.20), rgba(255,193,7,0) 68%); animation:drift 18s ease-in-out infinite alternate-reverse; }
+.phone { position:relative; }
+.hero, .hero-card, .serve-card, .example-card, #startView > .card, #appView .card { animation:rise .7s cubic-bezier(.2,.8,.2,1) both; }
+.serve-card:nth-child(2) { animation-delay:.08s; }
+.serve-card:nth-child(3) { animation-delay:.16s; }
+.example-card { animation-delay:.18s; }
+#startView > .card { animation-delay:.24s; }
+.hero-card { position:relative; overflow:hidden; background:linear-gradient(145deg, #0b3d27, #146c43 58%, #1b7a4d); }
+.hero-card::before { content:""; position:absolute; inset:-60% -30%; background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,.16) 48%, transparent 62%); transform:translateX(-45%); animation:shine 5.5s ease-in-out infinite; }
+.hero-card > * { position:relative; }
+.serve-icon { animation:floaty 3.6s ease-in-out infinite; }
+.serve-card:nth-child(2) .serve-icon { animation-delay:.4s; }
+.serve-card:nth-child(3) .serve-icon { animation-delay:.8s; }
+.chips span, .promise-row span { animation:floaty 4.5s ease-in-out infinite; }
+.chips span:nth-child(2), .promise-row span:nth-child(2) { animation-delay:.35s; }
+.chips span:nth-child(3), .promise-row span:nth-child(3) { animation-delay:.7s; }
+.chips span:nth-child(4) { animation-delay:1.05s; }
+button, .button, input, select, textarea, .row, .card { transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease; }
+button:hover, .button:hover { transform:translateY(-1px); box-shadow:0 10px 24px rgba(23,32,26,.12); }
+button:active, .button:active { transform:translateY(0) scale(.98); }
+.card:hover { box-shadow:0 16px 38px rgba(23,32,26,.10); }
+input:focus, select:focus, textarea:focus { outline:3px solid rgba(20,108,67,.16); border-color:rgba(20,108,67,.55); }
+@keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+@keyframes drift { from { transform:translate3d(0,0,0) scale(1); } to { transform:translate3d(-24px,18px,0) scale(1.08); } }
+@keyframes shine { 0%, 55% { transform:translateX(-45%); } 78%, 100% { transform:translateX(45%); } }
+@keyframes floaty { 0%, 100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.001ms !important; } }
