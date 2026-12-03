@@ -1,0 +1,1 @@
+{"description":"Evenly — a mobile-first group expense settlement MVP for friends.","engines":{"node":">=18"},"main":"server.js","name":"evenly-capstone","private":true,"scripts":{"dev":"node server.js","start":"node server.js"},"version":"1.0.0"}
