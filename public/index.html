@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evenly — settle shared costs without the chase</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="phone">
+    <header class="hero">
+      <div class="brand">Evenly</div>
+      <p>Shared costs, settled without anyone having to chase.</p>
+    </header>
+
+    <section id="startView" class="card">
+      <h1>Start with your group</h1>
+      <p class="muted">Create a group for tonight, or join with an invite code. You can log an expense before everyone joins.</p>
+      <form id="createForm" class="stack">
+        <label>Group name<input name="groupName" placeholder="Friday dinner crew" required /></label>
+        <label>Your name<input name="creatorName" placeholder="Pravin" required /></label>
+        <label>Your UPI ID <span class="muted">(optional, only used for pay links)</span><input name="upiId" placeholder="name@upi" /></label>
+        <button class="primary" type="submit">Create group</button>
+      </form>
+      <div class="divider">or</div>
+      <form id="joinForm" class="stack">
+        <label>Invite code<input name="inviteCode" placeholder="A1B2C3" required /></label>
+        <label>Your name<input name="name" placeholder="Asha" required /></label>
+        <label>Your UPI ID <span class="muted">(optional)</span><input name="upiId" placeholder="name@upi" /></label>
+        <button type="submit">Join group</button>
+      </form>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="card groupbar">
+        <div>
+          <div class="eyebrow">Group</div>
+          <h1 id="groupName"></h1>
+          <p class="muted">Invite code <strong id="inviteCode"></strong></p>
+        </div>
+        <button id="leaveBtn" class="ghost">Leave</button>
+      </div>
+
+      <div class="grid two">
+        <div class="card stat"><span>Users onboarded</span><strong id="scoreUsers">0</strong></div>
+        <div class="card stat"><span>Settlement rate</span><strong id="scoreRate">0%</strong></div>
+      </div>
+      <div class="card stat wide"><span>Repeat use</span><strong id="scoreRepeat">Not yet</strong><small id="scoreNote"></small></div>
+
+      <section class="card">
+        <h2>Your balances</h2>
+        <p class="muted">Only balances involving you are shown. No public rankings, no group shaming.</p>
+        <div id="balances" class="stack"></div>
+      </section>
+
+      <section class="card">
+        <h2>Add an expense</h2>
+        <div class="stack">
+          <label>Quick draft from bill text<textarea id="aiText" rows="3" placeholder="Dinner ₹2400, Pravin paid, split with Asha and Rohan"></textarea></label>
+          <button id="aiBtn" type="button">Draft with AI</button>
+          <p id="aiNote" class="muted small"></p>
+        </div>
+        <form id="expenseForm" class="stack">
+          <label>What was it?<input name="title" placeholder="Dinner" required /></label>
+          <label>Amount (₹)<input name="amount" inputmode="decimal" placeholder="2400" required /></label>
+          <label>Category<input name="category" placeholder="Food" /></label>
+          <label>Paid by<select name="payerId" id="payerSelect"></select></label>
+          <label>Split type
+            <select name="splitType" id="splitType">
+              <option value="equal">Equal</option>
+              <option value="custom">Custom amounts</option>
+              <option value="percent">Percentages</option>
+              <option value="shares">Shares</option>
+            </select>
+          </label>
+          <div>
+            <div class="label">Who shared it?</div>
+            <div id="participantList" class="stack"></div>
+          </div>
+          <label>Note <span class="muted">(optional)</span><input name="note" placeholder="Includes dessert" /></label>
+          <button class="primary" type="submit">Log expense</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Needs confirmation</h2>
+        <div id="pendingSettlements" class="stack"></div>
+      </section>
+
+      <section class="card">
+        <h2>Expenses involving you</h2>
+        <div id="expenses" class="stack"></div>
+      </section>
+    </section>
+
+    <p id="toast" class="toast hidden"></p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
